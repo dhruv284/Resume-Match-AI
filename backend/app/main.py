@@ -1,13 +1,18 @@
 from fastapi import FastAPI
-from sqlalchemy import text
 
+from app.api.v1 import api_router
 from app.core.config import settings
-from app.db.database import engine
 
 app = FastAPI(
     title=settings.app_name,
     version=settings.app_version,
 )
+
+app.include_router(
+    api_router,
+    prefix="/api/v1",
+)
+
 
 @app.get("/")
 async def root():
@@ -15,4 +20,3 @@ async def root():
         "app": settings.app_name,
         "provider": settings.llm_provider,
     }
-
